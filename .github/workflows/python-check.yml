@@ -1,0 +1,22 @@
+name: Python Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+    - name: Check Python syntax
+      run: |
+        python -m py_compile *.py
+        python -m py_compile calculator.py
+        python -m py_compile main.py
